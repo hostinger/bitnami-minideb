@@ -110,7 +110,7 @@ jobs:
       - build_multiarch
       - deploy_manifests
     if: ${{ always() && github.repository == 'bitnami/minideb' && (needs.build_multiarch.result == 'failure' || needs.deploy_manifests.result == 'failure') }}
-    uses: bitnami/support/.github/workflows/gchat-notification.yml@main
+    uses: bitnami/support/.github/workflows/gchat-notification.yml@4d99d887d65e21b95a4d367b00aff61356e55abb # main
     with:
       workflow: ${{ github.workflow }}
       job-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
